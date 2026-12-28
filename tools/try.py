@@ -18,7 +18,7 @@ from kal.lists import load
 
 line = lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
 forest = lambda leaf: RandomForestClassifier(200, min_samples_leaf=leaf, n_jobs=2, random_state=0)
-MAKE = {"line": line, "trees": lambda: HistGradientBoostingClassifier(max_iter=80, learning_rate=0.06, max_leaf_nodes=8, min_samples_leaf=40, l2_regularization=5),
+MAKE = {"line": line, "trees": lambda: HistGradientBoostingClassifier(max_iter=80, learning_rate=0.06, max_leaf_nodes=8, min_samples_leaf=40, l2_regularization=5, random_state=0),
         "forest, 8 a leaf": lambda: forest(8), }
 
 if __name__ == "__main__":

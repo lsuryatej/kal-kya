@@ -1,5 +1,7 @@
 # Kal Kya?
 
+![A tear-off wall calendar page with eight names, three of them circled in blue pen](docs/kal-kya.png)
+
 A calendar game about what India looked up. Every day a few Wikipedia pages jump into India's ten most-read. You pick which ones, tear off the page, and see if you beat a small model that only knew what was public the night before.
 
 "Kal" means both yesterday and tomorrow in Hindi, which suits a game where you guess about yesterday and the machine guesses about tomorrow.
@@ -26,13 +28,25 @@ It looks at every page outside the last known top ten and asks how it has been d
 
 **The night-before rule.** A day's list comes out some hours after the day ends. So the night before a day, the newest list out is from two days before it. The machine never sees a newer list, in training or in scoring. One soft spot: release dates are the ones on Wikidata today, and a few may have been moved after the night in question.
 
-I chose the model on days up to 30 September 2026. The score below uses only later days, and the model is trained again every two weeks on what had happened by then. I had seen an early version's score on some of those later days, and changed nothing because of it.
+I chose the model on days up to 30 September 2026. The score below uses only later days, and the model is trained again every two weeks on what had happened by then. The trees involve a little chance, so I tried five seeds: the machine's score ran from 0.81 to 0.88, and the one below is seed 0. I had seen an early version's score on some of those later days, and changed nothing because of it.
 
-<!-- score --><!-- /score -->
+<!-- score -->
+88 days, 2026-10-01 to 2026-12-27, each guessed the way it would have been the night before. On average 4.73 pages broke in each day.
+
+| Three picks a day | Right, picking any page | Right, picking from the game's eight |
+|---|---|---|
+| The machine | 0.82 | 1.60 |
+| Lazy guess: whoever stood highest outside the ten | 0.51 | 1.27 |
+| Picking blind | | 1.22 |
+
+On the same days the machine got +0.31 pages a day against the lazy guess (95% range +0.17 to +0.45).
+
+**Why it is this hard.** Over 467 days, 54% of the pages that broke in were not even in the top fifty on the newest list out. That is news, and no list shows it coming. I also expected birthdays to matter. They don't: when a page that had once been in the top ten had its birthday or anniversary, it broke in 7 times out of 290.
+<!-- /score -->
 
 ## The sealed guess
 
-Scoring on old days is easy to fool yourself with. So `tools/pack.py` also writes the machine's three picks for a day that has not begun to `guesses/<day>.json`. The file is written once and never changed, and the commit shows when.
+Scoring on old days is easy to fool yourself with. So `tools/pack.py` also writes the machine's three picks for a day that has not begun to `guesses/<day>.json`. The file is written once and never changed, and the commit shows when. The first one, for 29 December 2026, was made by an earlier version, before it knew about release dates. It stays as it is.
 
 ## Update it
 

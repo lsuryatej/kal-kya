@@ -22,7 +22,7 @@ from kal.lists import back, load
 
 SHOWN, OPTIONS, EVERY = 42, 8, 14
 SCORED_FROM = date(2026, 10, 1)  # everything was chosen on days before this one, with tools/try.py
-MODEL = lambda: HistGradientBoostingClassifier(max_iter=80, learning_rate=0.06, max_leaf_nodes=8, min_samples_leaf=40, l2_regularization=5)
+MODEL = lambda: HistGradientBoostingClassifier(max_iter=80, learning_rate=0.06, max_leaf_nodes=8, min_samples_leaf=40, l2_regularization=5, random_state=0)
 key = lambda p: f"{p[0]}:{p[1]}"
 # Real and on the lists, but not something to make a guessing game of.
 GRIM = re.compile(r"\brape|murder|killing|suicide|massacre|attacks?\b|bombing|\bcrash|stampede|lynching|death_of|terror", re.I)
@@ -106,7 +106,7 @@ def main(describe=True):
         if not path.exists():
             ranked = guess(train(lists, [d for d in days if d <= last], MODEL), lists | {target: []}, target)
             path.parent.mkdir(exist_ok=True)
-            path.write_text(json.dumps({"day": str(target), "newest list used": str(last), "sealed at": now.isoformat(timespec="seconds"), "machine": [{"page": key(p), "chance": round(c, 3)} for p, c in ranked[:PICKS]], "next in line": [key(p) for p, _ in lists[last][10:10 + PICKS]]}, ensure_ascii=False, indent=1))
+            path.write_text(json.dumps({"day": str(target), "newest list used": str(last), "made by": "boosted trees with release dates", "sealed at": now.isoformat(timespec="seconds"), "machine": [{"page": key(p), "chance": round(c, 3)} for p, c in ranked[:PICKS]], "next in line": [key(p) for p, _ in lists[last][10:10 + PICKS]]}, ensure_ascii=False, indent=1))
     for path in sorted((ROOT / "guesses").glob("*.json"))[-1:]:
         sealed = json.loads(path.read_text()) | {"hash": hashlib.sha256(path.read_bytes()).hexdigest()}
     pages = {tuple(x["page"].split(":", 1)) for d in out for x in d["options"] + d["top"]} | ({tuple(g["page"].split(":", 1)) for g in sealed["machine"]} if sealed else set())
