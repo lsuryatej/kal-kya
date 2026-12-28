@@ -1,4 +1,7 @@
-"""Compares ways of naming three pages that will break in. Every day is guessed by a model that only saw earlier days."""
+"""Compares ways of naming three pages that will break in. Every day is guessed by a model that only saw earlier days.
+
+    python tools/try.py 2026-09-30        # the days settings are chosen on; the README's score uses only later ones
+"""
 import sys
 from datetime import timedelta
 from pathlib import Path
@@ -13,9 +16,10 @@ from sklearn.preprocessing import StandardScaler
 from kal.guess import GAP, PICKS, biggest_climb, guess, newcomers, next_in_line, ready, train
 from kal.lists import load
 
-MAKE = {"line": lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=500)),
-        "trees": lambda: HistGradientBoostingClassifier(max_iter=80, learning_rate=0.06, max_leaf_nodes=8, min_samples_leaf=40, l2_regularization=5),
-        "forest": lambda: RandomForestClassifier(150, min_samples_leaf=8, n_jobs=1, random_state=0)}
+line = lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
+forest = lambda leaf: RandomForestClassifier(200, min_samples_leaf=leaf, n_jobs=2, random_state=0)
+MAKE = {"line": line, "trees": lambda: HistGradientBoostingClassifier(max_iter=80, learning_rate=0.06, max_leaf_nodes=8, min_samples_leaf=40, l2_regularization=5),
+        "forest, 8 a leaf": lambda: forest(8), }
 
 if __name__ == "__main__":
     lists = load(); last = sys.argv[1] if len(sys.argv) > 1 else "9999"
@@ -27,4 +31,4 @@ if __name__ == "__main__":
             new = newcomers(lists, d); picks = {"next in line": next_in_line(lists, d), "biggest climb": biggest_climb(lists, d), **{k: [p for p, _ in guess(m, lists, d)[:PICKS]] for k, m in models.items()}}
             for k, p in picks.items(): score[k].append(len(new & set(p)))
     print(len(days), "days, marked on", len(days) - cut, "from", days[cut], "to", days[-1], "| new pages a day", round(np.mean([len(newcomers(lists, d)) for d in days[cut:]]), 2))
-    for k, s in score.items(): print(f"{k:14} right out of {PICKS} a day: {np.mean(s):.2f}")
+    for k, s in score.items(): print(f"{k:18} right out of {PICKS} a day: {np.mean(s):.2f}")

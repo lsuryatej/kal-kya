@@ -20,10 +20,14 @@ def adult(title):
     return bool(re.search(r"x{3}|xnxx|xvideos|xhamster|porn|\bsex|sexual|\bnude|naked|hentai|erotic|brothel|onlyfans|playboy|kama_?sutra|masturbat|\bpenis|vagina|clitoris|breast|orgasm|stripchat|chaturbate|brazzers", title.replace("_", " ").replace("kama sutra", "kama_sutra"), re.I))
 
 
+def betting(title):
+    return bool(re.search(r"1xbet|\bbet(ting|way|365|fair)?\b|parimatch|dafabet|casino|satta|\bmatka\b|मटका|सट्टा|aviator_\(game", title, re.I))
+
+
 def clean(rows):
     """(title, views) in order, from English and Hindi Wikipedia and the other Indian languages alike."""
     return [((r["project"].split(".")[0], r["article"]), r["views_ceil"]) for r in rows
-            if r["project"].endswith(".wikipedia") and r["project"].split(".")[0] in INDIA and r["article"] not in FRONT and not SITE.match(r["article"]) and r["article"] not in SKIP and f"{r['project']}:{r['article']}" not in SKIP and not adult(r["article"])]
+            if r["project"].endswith(".wikipedia") and r["project"].split(".")[0] in INDIA and r["article"] not in FRONT and not SITE.match(r["article"]) and r["article"] not in SKIP and f"{r['project']}:{r['article']}" not in SKIP and not adult(r["article"]) and not betting(r["article"])]
 
 
 def load(folder=RAW):

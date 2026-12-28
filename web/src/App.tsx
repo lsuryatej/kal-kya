@@ -78,7 +78,7 @@ export function App() {
     </div>
   }
 
-  return <main className={step}>
+  return <main>
     <header>{step !== 'cover' ? <button className="home" onClick={() => setStep('cover')}>Kal Kya?</button> : <span />}{step === 'pick' || step === 'list' ? <p>Day {at + 1} of {round.length}</p> : <span />}<button className="link" onClick={() => setHow(true)}><QuestionIcon size={20} weight="bold" />What is this?</button></header>
     <div className="calendar">
       <div className="binding" aria-hidden="true"><i /><i /></div>

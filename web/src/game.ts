@@ -1,7 +1,7 @@
 // What a round is and how it is marked. No page or browser in here, so it can be tested on its own.
 export type Option = { page: string; was: number | null; new: boolean }
 export type Day = { day: string; options: Option[]; machine: number[]; next: number[]; top: { page: string; views: number; new: boolean }[] }
-export type Score = { days: number; from: string; to: string; 'new a day': number; open: { machine: number; next: number }; 'same eight': { days: number; machine: number; next: number; luck: number } }
+export type Score = { days: number; from: string; to: string; 'new a day': number; open: { machine: number; next: number; gap: [number, number, number] }; origins: { days: number; new: number; 'outside the top fifty': number; 'own day': number; 'own day and broke in': number }; 'same eight': { days: number; machine: number; next: number; luck: number } }
 export type Sealed = { day: string; 'newest list used': string; 'sealed at': string; machine: { page: string; chance: number }[]; 'next in line': string[]; hash: string }
 export type Data = { score: Score; sealed: Sealed | null; pages: Record<string, { name: string; about: string }>; days: Day[] }
 export type Mark = { you: number; machine: number; next: number }

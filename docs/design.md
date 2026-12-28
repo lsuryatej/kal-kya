@@ -1,34 +1,22 @@
 # Kal Kya: what will India look up tomorrow?
 
-Every night a small forecaster seals its guess at the ten Wikipedia pages people in India will read most the next day. You can play against it. When the real list comes out, everyone gets marked, including someone who only copied the last list.
+A wall calendar you tear pages off. Each page is a day. You circle three Wikipedia pages you think broke into India's ten most-read that day, tear it off, and see the real list.
 
 ## Who it is for
 
-Anyone with a phone and one minute. No Wikipedia knowledge needed: the pages are films, cricketers, festivals and news.
+Anyone with a phone and one minute. The pages are films, cricketers, festivals and news.
 
-## What a round is
+## Decisions
 
-1. Twelve pages. Some were in the last known top ten, some were climbing, some were not there at all.
-2. Pick the five you think made the top ten on the day in question.
-3. See the real list, your hits, the forecaster's hits and the copycat's hits.
+- **Only newcomers count.** My first version asked for the whole top ten. Copying the last list got more than half of it right, and no model clearly beat that. The question worth asking is who breaks in.
+- **Three picks from eight.** Two to four of the eight are right. The wrong ones come from the same part of the list as the right ones, so their old place gives nothing away. An earlier version used the machine's own favourite mistakes as the wrong ones, which made the machine score worse than chance at its own game.
+- **The night-before rule.** Lists come out hours after a day ends, so a guess for a day may only use lists from two days before or earlier. A test turns every newer list upside down and checks the guess does not change.
+- **Settings are chosen on earlier days**, up to 30 September 2026. The score shown comes from later ones.
+- **A sealed guess.** Written before the day begins, never edited, dated by its commit.
+- **Something lazy to beat.** Whoever stood just outside the ten. If the machine can't beat that, the page says so.
 
-Past days can be played at once. Tonight's sealed guess can be played too, and is marked when the day is over.
+## Left out
 
-## What counts
-
-- **Newcomers.** Most of the top ten is the same as last time, so copying looks clever. The score that matters is how many pages that were not in the last known top ten get called in advance.
-- **Copycat.** The last known list, handed in unchanged. The forecaster has to beat it or the page says it did not.
-- **No peeking.** A guess for a day may only use lists that were published before that day began. Wikimedia publishes a day's list many hours after the day ends, so there is a gap, and the tests keep the same gap.
-- Settings are chosen on earlier days. The score shown comes from later days, run once.
-
-## The forecaster
-
-A small model that ranks pages by how they moved in the last known lists: rank, views, how fast they are climbing, how long they have been around, weekday. No language model writes the list. An agent that also reads the news calendar is a later step and has to earn its place against this one.
-
-## Data
-
-Wikimedia's daily most-read lists for India (CC0), one polite request at a time. Views are rounded up by Wikimedia. Adult pages, search pages and pages that are clearly not topics are left out by a written list, kept in the repo.
-
-## Not doing
-
-Reading anyone's own history, accounts, prizes or money, any claim about why a page was read.
+- A language model reading the news. It would probably help more than anything else here, but it could not be tested fairly on past days, because it may already know what happened.
+- Pages about killings, attacks and disasters are never put in a question. They stay on the real lists.
+- Any claim about why a page was read. Accounts, prizes, reading anyone's own history.
