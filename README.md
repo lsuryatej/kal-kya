@@ -18,6 +18,8 @@ cd web && npm install && npm run dev      # http://localhost:5241
 
 [Wikimedia's daily "top pages by country"](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) for India, which is public domain. Counts are rounded up by Wikimedia, and pages with too few different readers are left out, both to protect readers. Days run on UTC, so 5:30 in the morning to 5:30 the next in India.
 
+The one-line page descriptions are from Wikipedia, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Release dates, birthdays and anniversaries are from Wikidata, which is public domain.
+
 I leave out front pages and search pages, adult pages, betting, and piracy sites.
 
 ## The machine
