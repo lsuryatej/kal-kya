@@ -2,6 +2,8 @@
 
 ![A tear-off wall calendar page with eight names, three of them circled in blue pen](docs/kal-kya.png)
 
+**[Play it here](https://lsuryatej.github.io/kal-kya/)**
+
 A guessing game about what India reads on Wikipedia. You get a real date and eight pages. Three of them were in India's top 10 most-read that day, and you have to find them. A small model plays against you, knowing only what was public the night before.
 
 "Kal" means both yesterday and tomorrow in Hindi, which suits a game where you guess about yesterday and the machine guesses about tomorrow.
@@ -65,3 +67,7 @@ uv run python tools/pack.py               # the game's days, the score above, an
 - It can't say why people looked something up.
 - Wikipedia readers in India are not all of India. Most of the list is English pages.
 - The game picks its wrong answers from the same part of the list as the right ones, so the game's score and the open score above are different tests.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data keeps the terms given above.
