@@ -7,19 +7,21 @@ export function How({ data, close, icon }: { data: Data; close(): void; icon: Re
   const shut = () => ref.current?.close()
   return <dialog ref={ref} onClose={close} aria-labelledby="how"><div className="page">
     <button className="shut" onClick={shut} aria-label="Close">{icon}</button>
-    <h2 id="how">A guessing game made from real reading</h2>
-    <p>Wikipedia publishes which pages were read most in India each day. Most of the top ten stays put. The fun part is the few that jump in: a film on its Friday, a cricketer after a big night, a law everyone is suddenly arguing about.</p>
-    <h3>How to play</h3>
-    <ul><li>You get a day and eight pages. None were in the top ten two days before.</li><li>Circle the three you think broke in. Sometimes two did, sometimes four.</li><li>Tear off the page to see the real list. Five days make a game.</li></ul>
-    <h3>Who you're up against</h3>
-    <p><b>The machine</b> is a small model that has studied how pages climb and fall. It sees the lists that were already out the night before, and dates anyone could look up, like a film's release. It doesn't read the news, so you have an edge.</p>
-    <p><b>The lazy guess</b> takes whichever three stood highest. If the machine can't beat that, it isn't worth much.</p>
-    <h3>Is the machine any good?</h3>
-    <p>{low > 0 ? 'A little.' : high < 0 ? 'No, the lazy guess is better.' : "Too close to call so far."} Left to pick any page at all, not just from eight, it got {score.open.machine.toFixed(2)} of 3 right a day. The lazy guess got {score.open.next.toFixed(2)}. That's over {score.days} days, {a.number} {a.month} to {b.number} {b.month} {b.year}, and each day was guessed using only earlier ones.</p>
-    <p>It's hard for a reason. Over {score.origins.days} days, {score.origins['outside the top fifty']}% of the pages that broke in weren't even in the top fifty two days before. That's news, and no list shows it coming. Birthdays don't help either: {score.origins['own day']} times, a page that had once been in the top ten had its own day, and {score.origins['own day and broke in'] === 1 ? 'it broke back in once' : `it broke back in ${score.origins['own day and broke in']} times`}.</p>
-    <p>It also saves a guess for a day that hasn't started yet. That is the real test, and it has only just begun.</p>
-    <h3>Good to know</h3>
-    <p>Counts come from <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/">Wikimedia</a>, which rounds them up. The one-line descriptions are from Wikipedia, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and release dates are from Wikidata. Days run from 5:30 in the morning to 5:30 the next. Adult pages, betting and piracy sites are left out. A page being read a lot doesn't say why. Nothing you do here is sent anywhere; your browser remembers which days you've played. The game isn't connected to Wikipedia. Software <a href="./licences.md">licences</a>.</p>
-    <p><button className="big" onClick={shut}>Back to the calendar</button></p>
+    <h2 id="how">How to play</h2>
+    <ol><li>You see a real date and eight Wikipedia pages.</li><li>Three of them were in India's top 10 most-read pages that day. Tap the three you think it was.</li><li>See the answers, then go to the next day. A game is five days.</li></ol>
+    <p>You don't need to know the answer. Think about what would make lots of people look something up: a film that just came out, a cricketer after a big match, a name in the news.</p>
+    <h3>Where do the answers come from?</h3>
+    <p>Wikipedia counts how often each page is opened, and publishes the most-opened ones in India for every day. These are those lists. Nothing is made up.</p>
+    <p>The three answers are always pages that had just jumped into the top 10. Ones that were already there two days earlier are left out, because they'd be too easy.</p>
+    <h3>Who is the computer?</h3>
+    <p>A small program that learned from older lists. For each day, it only sees what anyone could have known the night before: how pages were doing until then, and dates like film releases. It can't read the news and you can, so use that.</p>
+    <h3>Is the computer any good?</h3>
+    <p>{low > 0 ? 'A little.' : high < 0 ? 'No. A very simple trick does better.' : "It's too close to say."} In a harder test it had to pick three pages itself, without the eight choices. It got {score.open.machine.toFixed(2)} of 3 right on an average day. Just picking the three pages right below the top 10 gets {score.open.next.toFixed(2)}. That was over {score.days} days, {a.number} {a.month} to {b.number} {b.month} {b.year}.</p>
+    <p>It's hard because news comes out of nowhere. {score.origins['outside the top fifty']}% of the pages that jumped into the top 10 weren't even in the top 50 two days earlier.</p>
+    <h3>What does Kal Kya mean?</h3>
+    <p>"Kya" is Hindi for "what", and "kal" means both yesterday and tomorrow. You guess about days that are over. The computer also makes a guess for a day that hasn't started, and you'll see it at the end of a game.</p>
+    <h3>The small print</h3>
+    <p className="quiet">The counts are from <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/">Wikimedia</a>, which rounds them up. A day runs from 5:30 am to 5:30 am. Adult, betting and piracy pages are left out. Page descriptions are from Wikipedia, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and dates like film releases are from Wikidata. Your guesses stay in your browser. This game isn't made by Wikipedia. Software <a href="./licences.md">licences</a>.</p>
+    <p><button className="big" onClick={shut}>Got it</button></p>
   </div></dialog>
 }

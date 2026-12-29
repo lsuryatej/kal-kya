@@ -2,13 +2,13 @@
 
 ![A tear-off wall calendar page with eight names, three of them circled in blue pen](docs/kal-kya.png)
 
-A calendar game about what India looked up. Every day a few Wikipedia pages jump into India's ten most-read. You pick which ones, tear off the page, and see if you beat a small model that only knew what was public the night before.
+A guessing game about what India reads on Wikipedia. You get a real date and eight pages. Three of them were in India's top 10 most-read that day, and you have to find them. A small model plays against you, knowing only what was public the night before.
 
 "Kal" means both yesterday and tomorrow in Hindi, which suits a game where you guess about yesterday and the machine guesses about tomorrow.
 
 ## How to play
 
-You get a day and eight pages. None were in the top ten two days before. Circle three, tear the page, see the real list. Five days make a game.
+Tap the three pages you think it was, see the real top 10, go to the next day. Five days make a game. The three answers are always pages that had just jumped in: anything already in the top 10 two days earlier is left out, because it would be too easy.
 
 ```bash
 cd web && npm install && npm run dev      # http://localhost:5241
@@ -37,9 +37,9 @@ I chose the model on days up to 30 September 2026. The score below uses only lat
 
 | Three picks a day | Right, picking any page | Right, picking from the game's eight |
 |---|---|---|
-| The machine | 0.82 | 1.60 |
-| Lazy guess: whoever stood highest outside the ten | 0.51 | 1.27 |
-| Picking blind | | 1.22 |
+| The machine | 0.82 | 1.61 |
+| Lazy guess: whoever stood highest outside the ten | 0.51 | 1.30 |
+| Picking blind | | 1.12 |
 
 On the same days the machine got +0.31 pages a day against the lazy guess (95% range +0.17 to +0.45).
 

@@ -29,11 +29,11 @@ GRIM = re.compile(r"\brape|murder|killing|suicide|massacre|attacks?\b|bombing|\b
 
 
 def question(lists, day, ranked):
-    """Eight pages: up to four that broke in, and others like them that did not. All were on a list that was already out."""
+    """Eight pages: three that broke in, always three so the rules fit in one line, and five like them that did not. All were on a list that was already out."""
     new, chance, dice = newcomers(lists, day), dict(ranked), random.Random(str(day))
     place = {p: i + 1 for i, (p, _) in enumerate(lists[back(day, GAP)])}
-    right = [p for p in top(lists, day) if p in new and p in chance and not GRIM.search(p[1])][:4]
-    if len(right) < 2:
+    right = [p for p in top(lists, day) if p in new and p in chance and not GRIM.search(p[1])][:PICKS]
+    if len(right) < PICKS:
         return None
     # A wrong page comes from the same stretch of the list as one of the right ones, so its old place gives nothing away.
     stretch = lambda p: next(i for i, end in enumerate((20, 40, 100, 9999)) if place.get(p, 9998) <= end)
@@ -43,7 +43,7 @@ def question(lists, day, ranked):
         pool = [p for p in others if p not in wrong and stretch(p) == like] or [p for p in others if p not in wrong]
         wrong.append(dice.choice(pool))
     options = right + wrong; dice.shuffle(options)
-    return {"options": [{"page": key(p), "was": place.get(p), "new": p in new} for p in options],
+    return {"options": [{"page": key(p), "new": p in new} for p in options],
             "machine": sorted(range(len(options)), key=lambda i: -chance[options[i]])[:PICKS],
             "next": sorted(range(len(options)), key=lambda i: place.get(options[i], 999))[:PICKS]}
 
@@ -98,7 +98,7 @@ def main(describe=True):
             for who in ("machine", "next"):
                 same_hits[who].append(sum(q["options"][i]["new"] for i in q[who]))
             same_hits["luck"].append(PICKS * sum(o["new"] for o in q["options"]) / OPTIONS)
-            out.append({"day": str(d), **q, "top": [{"page": key(p), "views": n, "new": p in new} for p, n in lists[d][:10]]})
+            out.append({"day": str(d), "options": q["options"], "machine": q["machine"], "top": [{"page": key(p), "views": n, "new": p in new} for p, n in lists[d][:10]]})
     out = out[-SHOWN:]
     now, last = datetime.now(UTC), max(lists); target = last + timedelta(days=GAP); sealed = None
     if datetime(target.year, target.month, target.day, tzinfo=UTC) > now:

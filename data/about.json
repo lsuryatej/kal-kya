@@ -1,7 +1,43 @@
 {
+"en:2022_Israeli_legislative_election": {
+"about": "",
+"name": "2022 Israeli legislative election"
+},
+"en:2024_Jammu_and_Kashmir_Legislative_Assembly_election": {
+"about": "Assembly elections in India",
+"name": "2024 Jammu and Kashmir Legislative Assembly election"
+},
+"en:2026_Andhra_Pradesh_rural_local_bodies_elections": {
+"about": "Elections to rural local bodies in Andhra Pradesh",
+"name": "2026 Andhra Pradesh rural local bodies elections"
+},
+"en:2026_Asian_Para_Games": {
+"about": "Multi-sport event in Aichi and Nagoya, Japan",
+"name": "2026 Asian Para Games"
+},
+"en:2026_Asian_Para_Games_medal_table": {
+"about": "",
+"name": "2026 Asian Para Games medal table"
+},
+"en:2026_Ballon_d'Or": {
+"about": "Annual association football award in England",
+"name": "2026 Ballon d'Or"
+},
+"en:2026_Brazilian_general_election": {
+"about": "",
+"name": "2026 Brazilian general election"
+},
 "en:2026_Chandigarh_Municipal_Corporation_election": {
 "about": "Local Body election in Chandigarh in 2026",
 "name": "2026 Chandigarh Municipal Corporation election"
+},
+"en:2026_Commonwealth_Kabaddi_Championship": {
+"about": "Inaugural edition of the Commonwealth Kabaddi Championship",
+"name": "2026 Commonwealth Kabaddi Championship"
+},
+"en:2026_FIFA_U-15_World_Cup_&_Festival": {
+"about": "International U-15 football competition",
+"name": "2026 FIFA U-15 World Cup & Festival"
 },
 "en:2026_Israeli_legislative_election": {
 "about": "",
@@ -14,6 +50,10 @@
 "en:2026_United_States_elections": {
 "about": "",
 "name": "2026 United States elections"
+},
+"en:2026_in_film": {
+"about": "",
+"name": "2026 in film"
 },
 "en:2027_AFC_U-17_Asian_Cup_qualification": {
 "about": "International football tournament",
@@ -39,6 +79,10 @@
 "about": "2026 Indian film by Pavan Sadineni",
 "name": "Aakasamlo Oka Tara"
 },
+"en:Abdul_El-Sayed": {
+"about": "American epidemiologist and politician (born 1984)",
+"name": "Abdul El-Sayed"
+},
 "en:Abhijit_Gangopadhyay": {
 "about": "Indian judge and politician (1962–2026)",
 "name": "Abhijit Gangopadhyay"
@@ -62,6 +106,10 @@
 "en:Alias_Rukmini": {
 "about": "2026 Indian film by Muralikanth Devasoth",
 "name": "Alias Rukmini"
+},
+"en:Amal_Neerad": {
+"about": "Indian film director, cinematographer and producer (born 1976)",
+"name": "Amal Neerad"
 },
 "en:Amarinder_Singh": {
 "about": "15th Chief Minister of Punjab, India",
@@ -119,9 +167,17 @@
 "about": "2026 Marvel Studios film",
 "name": "Avengers: Doomsday"
 },
+"en:Avengers:_Endgame": {
+"about": "2019 Marvel Studios film",
+"name": "Avengers: Endgame"
+},
 "en:Avengers:_Secret_Wars": {
 "about": "Upcoming Marvel Studios film",
 "name": "Avengers: Secret Wars"
+},
+"en:B._P._Singh": {
+"about": "Indian television producer and director (1948/1949–2026)",
+"name": "B. P. Singh"
 },
 "en:B._R._Ambedkar": {
 "about": "Indian jurist, economist, politician and social reformer (1891–1956)",
@@ -130,6 +186,10 @@
 "en:BWF_World_Tour_Finals": {
 "about": "Season ending badminton championships",
 "name": "BWF World Tour Finals"
+},
+"en:Ballon_d'Or": {
+"about": "Annual association football award",
+"name": "Ballon d'Or"
 },
 "en:Baththa": {
 "about": "2026 film directed by Balaji Tharaneetharan",
@@ -215,6 +275,10 @@
 "about": "Generative AI chatbot by OpenAI",
 "name": "ChatGPT"
 },
+"en:Chef_Damu": {
+"about": "Indian chef (1954–2026)",
+"name": "Chef Damu"
+},
 "en:Chhattisgarh_Legislative_Assembly": {
 "about": "Unicameral state legislature of Chhattisgarh state in India",
 "name": "Chhattisgarh Legislative Assembly"
@@ -226,6 +290,10 @@
 "en:Chris_Hemsworth": {
 "about": "Australian actor (born 1983)",
 "name": "Chris Hemsworth"
+},
+"en:Clayface_(film)": {
+"about": "2026 DC Studios film",
+"name": "Clayface (film)"
 },
 "en:Cleopatra": {
 "about": "Pharaoh of Egypt from 51 to 30 BC",
@@ -275,6 +343,14 @@
 "about": "Indian politician (1968–2026)",
 "name": "Deepak Birua"
 },
+"en:Deepak_Dhar": {
+"about": "Indian theoretical physicist (born 1951)",
+"name": "Deepak Dhar"
+},
+"en:Democratic_Party_(United_States)": {
+"about": "Political party",
+"name": "Democratic Party (United States)"
+},
 "en:Department_of_Rural_Development_and_Panchayat_Raj_(Tamil_Nadu)": {
 "about": "Government department of Tamil Nadu state, India",
 "name": "Department of Rural Development and Panchayat Raj (Tamil Nadu)"
@@ -294,6 +370,10 @@
 "en:Diwali": {
 "about": "Hindu festival",
 "name": "Diwali"
+},
+"en:Donald_Trump": {
+"about": "President of the United States (2017–2021; since 2025)",
+"name": "Donald Trump"
 },
 "en:Dorothy_(film)": {
 "about": "2026 Indian film by Karthik Subbaraj",
@@ -395,6 +475,10 @@
 "about": "Indian police officer and Ashoka Chakra recipient (1954–2008)",
 "name": "Hemant Karkare"
 },
+"en:Hylo_Open": {
+"about": "Annual badminton tournament in Germany",
+"name": "Hylo Open"
+},
 "en:I'm_Game_(film)": {
 "about": "2026 Indian film by Nahas Hidhayath",
 "name": "I'm Game (film)"
@@ -419,6 +503,10 @@
 "about": "Country in South Asia",
 "name": "India"
 },
+"en:India_at_the_2026_Asian_Para_Games": {
+"about": "",
+"name": "India at the 2026 Asian Para Games"
+},
 "en:Indrajit": {
 "about": "Son of Ravana in the epic Ramayana",
 "name": "Indrajit"
@@ -439,6 +527,10 @@
 "about": "Country in West Asia",
 "name": "Israel"
 },
+"en:It's_a_Medical_Miracle": {
+"about": "Malayalam Film",
+"name": "It's a Medical Miracle"
+},
 "en:J._Sai_Deepak": {
 "about": "Indian Hindutva activist and litigator (born 1985)",
 "name": "J. Sai Deepak"
@@ -450,6 +542,10 @@
 "en:Jailer_2": {
 "about": "2026 Indian film by Nelson Dilipkumar",
 "name": "Jailer 2"
+},
+"en:Jatayu": {
+"about": "Ramayana character",
+"name": "Jatayu"
 },
 "en:Jawaharlal_Nehru": {
 "about": "First Prime Minister of India from 1947 to 1964",
@@ -467,6 +563,10 @@
 "about": "Taiwanese-American business executive (born 1963)",
 "name": "Jensen Huang"
 },
+"en:Jesús_de_Miguel": {
+"about": "Spanish footballer (1996–2026)",
+"name": "Jesús de Miguel"
+},
 "en:Jithu_Madhavan": {
 "about": "Indian filmmaker and screenwriter",
 "name": "Jithu Madhavan"
@@ -479,9 +579,17 @@
 "about": "2026 film directed by Madhumita",
 "name": "John Doe (film)"
 },
+"en:Joint_List": {
+"about": "Israeli electoral alliance, established in 2015",
+"name": "Joint List"
+},
 "en:KL_Rahul": {
 "about": "Indian cricketer (born 1992)",
 "name": "KL Rahul"
+},
+"en:Kaante": {
+"about": "2002 Indian film by Sanjay Gupta",
+"name": "Kaante"
 },
 "en:Kacchi_Dargah–Bidupur_Bridge": {
 "about": "Bridge in Bihar, India",
@@ -503,6 +611,10 @@
 "about": "Greek actress",
 "name": "Kallirroi Tziafeta"
 },
+"en:Kanika_Mann": {
+"about": "Indian actress (born 1993)",
+"name": "Kanika Mann"
+},
 "en:Kanimozhi_Rajathi_Karunanidhi": {
 "about": "Indian politician (born 1968)",
 "name": "Kanimozhi"
@@ -511,9 +623,21 @@
 "about": "Indian political family in Tamil Nadu",
 "name": "Karunanidhi family"
 },
+"en:Karva_Chauth": {
+"about": "Festival celebrated by Hindu women",
+"name": "Karva Chauth"
+},
 "en:Kaviya_Maran": {
 "about": "Indian businesswoman (born 1992)",
 "name": "Kaviya Maran"
+},
+"en:Kayadu_Lohar": {
+"about": "Indian actress and model",
+"name": "Kayadu Lohar"
+},
+"en:Kimi_Antonelli": {
+"about": "Italian racing driver (born 2006)",
+"name": "Kimi Antonelli"
 },
 "en:King_(2026_film)": {
 "about": "Indian film by Siddharth Anand",
@@ -526,6 +650,10 @@
 "en:L._K._Advani": {
 "about": "Deputy Prime Minister of India from 2002 to 2004",
 "name": "L. K. Advani"
+},
+"en:Lawrence_Bishnoi": {
+"about": "Indian gang member (born 1993)",
+"name": "Lawrence Bishnoi"
 },
 "en:Letitia_Wright": {
 "about": "British actress (born 1993)",
@@ -583,6 +711,10 @@
 "about": "",
 "name": "List of highest-grossing Indian films in overseas markets"
 },
+"en:List_of_highest-grossing_Tamil_films": {
+"about": "",
+"name": "List of highest-grossing Tamil films"
+},
 "en:List_of_highest-grossing_films": {
 "about": "",
 "name": "List of highest-grossing films"
@@ -595,6 +727,10 @@
 "about": "",
 "name": "List of international cricket centuries by Virat Kohli"
 },
+"en:List_of_most_expensive_Indian_films": {
+"about": "",
+"name": "List of most expensive Indian films"
+},
 "en:List_of_most_expensive_non-English-language_films": {
 "about": "",
 "name": "List of most expensive non-English-language films"
@@ -606,6 +742,10 @@
 "en:Love_Bite_(2026_film)": {
 "about": "2026 Indian film",
 "name": "Love Bite (2026 film)"
+},
+"en:Luiz_Inácio_Lula_da_Silva": {
+"about": "President of Brazil (2003–2011; since 2023)",
+"name": "Luiz Inácio Lula da Silva"
 },
 "en:Maatrubhumi:_May_War_Rest_in_Peace": {
 "about": "2026 Indian film by Apoorva Lakhia",
@@ -631,9 +771,17 @@
 "about": "Indian actress (born 2001)",
 "name": "Mamitha Baiju"
 },
+"en:Mammootty": {
+"about": "Indian actor and film producer (born 1951)",
+"name": "Mammootty"
+},
 "en:Maneka_Gandhi": {
 "about": "Indian politician (born 1956)",
 "name": "Maneka Gandhi"
+},
+"en:Manpreet_Singh_Badal": {
+"about": "Indian politician (Born: 1962)",
+"name": "Manpreet Singh Badal"
 },
 "en:Marvel_Cinematic_Universe": {
 "about": "American superhero media franchise",
@@ -655,6 +803,14 @@
 "about": "English actor (1933–2026)",
 "name": "Michael Caine"
 },
+"en:Mike_Santana": {
+"about": "American professional wrestler (born 1991)",
+"name": "Mike Santana"
+},
+"en:Mirzapur_(film)": {
+"about": "2026 Indian film",
+"name": "Mirzapur (film)"
+},
 "en:Miss_Universe_2026": {
 "about": "75th Miss Universe beauty pageant",
 "name": "Miss Universe 2026"
@@ -671,6 +827,10 @@
 "about": "2026 film by Sundar C",
 "name": "Mookuthi Amman 2"
 },
+"en:Moon": {
+"about": "Natural satellite orbiting Earth",
+"name": "Moon"
+},
 "en:Moonwalk_(2026_film)": {
 "about": "2026 Indian Tamil-language film by Manoj Nirmala Sreedharan",
 "name": "Moonwalk (2026 film)"
@@ -682,6 +842,10 @@
 "en:Mukul_Dev": {
 "about": "Indian actor (1970–2025)",
 "name": "Mukul Dev"
+},
+"en:Māori_people": {
+"about": "Indigenous Polynesian people of New Zealand",
+"name": "Māori people"
 },
 "en:Naga_Chaitanya": {
 "about": "Indian actor (born 1986)",
@@ -719,9 +883,17 @@
 "about": "Indian actress and producer (born 1994)",
 "name": "Nazriya Nazim"
 },
+"en:Neelima_Azeem": {
+"about": "Indian actress",
+"name": "Neelima Azeem"
+},
 "en:Neem_Karoli_Baba": {
 "about": "Hindu religious leader (c. 1900–1973)",
 "name": "Neem Karoli Baba"
+},
+"en:Nidhi_Razdan": {
+"about": "Indian journalist (born 1977)",
+"name": "Nidhi Razdan"
 },
 "en:Nikhil_Chaudhary_(cricketer)": {
 "about": "Australian cricketer (born 1996)",
@@ -747,6 +919,14 @@
 "about": "2026 Indian film by Rajkumar Periasamy",
 "name": "O.M: Operation Mole"
 },
+"en:Omar_Abdullah": {
+"about": "1st Chief Minister of the Union Territory of Jammu and Kashmir since 2024",
+"name": "Omar Abdullah"
+},
+"en:Osiris": {
+"about": "Ancient Egyptian god of the afterlife",
+"name": "Osiris"
+},
 "en:PMSF": {
 "about": "Chemical compound",
 "name": "PMSF"
@@ -759,9 +939,17 @@
 "about": "Indian comedy-drama television series",
 "name": "Panchayat (TV series)"
 },
+"en:Patrick_Stewart": {
+"about": "English actor (1940–2026)",
+"name": "Patrick Stewart"
+},
 "en:Pawan_Kalyan": {
 "about": "Indian politician and actor (born 1971)",
 "name": "Pawan Kalyan"
+},
+"en:Pink_Line_(Pune_Metro)": {
+"about": "Metro line in Pune, India",
+"name": "Pink Line (Pune Metro)"
 },
 "en:Prahaar:_The_Untold_Story_of_Ujjwal_Nikam": {
 "about": "2026 Indian film by Avinash Arun",
@@ -815,6 +1003,14 @@
 "about": "2026 Indian film by Rahul Sankrityan",
 "name": "Ranabaali"
 },
+"en:Ranabaali_(2026_film)": {
+"about": "2026 Indian film by Rahul Sankrityan",
+"name": "Ranabaali"
+},
+"en:Rashmika_Mandanna": {
+"about": "Indian actress (born 1996)",
+"name": "Rashmika Mandanna"
+},
 "en:Ravana": {
 "about": "Primary antagonist in the Hindu epic Ramayana",
 "name": "Ravana"
@@ -827,9 +1023,17 @@
 "about": "Indian gangster",
 "name": "Ravi Pujari"
 },
+"en:Republican_Party_(United_States)": {
+"about": "Political party",
+"name": "Republican Party (United States)"
+},
 "en:Rinku_Singh_(cricketer)": {
 "about": "Indian cricketer (born 1997)",
 "name": "Rinku Singh (cricketer)"
+},
+"en:Rise_and_Fall_(Indian_TV_series)": {
+"about": "Indian reality series",
+"name": "Rise and Fall (Indian TV series)"
 },
 "en:Robert_Pattinson": {
 "about": "English actor (born 1986)",
@@ -879,13 +1083,25 @@
 "about": "Indian actor, film producer, and host (born 1965)",
 "name": "Salman Khan"
 },
+"en:Sam_Altman": {
+"about": "American entrepreneur (born 1985)",
+"name": "Sam Altman"
+},
 "en:Samantha_Ruth_Prabhu": {
 "about": "Indian actress (born 1987)",
 "name": "Samantha Ruth Prabhu"
 },
+"en:Sananth": {
+"about": "Indian actor",
+"name": "Sananth"
+},
 "en:Sanjay_Mishra_(actor)": {
 "about": "Indian actor (born 1963)",
 "name": "Sanjay Mishra (actor)"
+},
+"en:Sanju_Samson": {
+"about": "Indian cricketer (born 1994)",
+"name": "Sanju Samson"
 },
 "en:Scene_(2026_film)": {
 "about": "Indian film by Jithu Madhavan",
@@ -947,6 +1163,10 @@
 "about": "Indian actress (born 1997)",
 "name": "Sharvari"
 },
+"en:Sheikh_Abdullah": {
+"about": "Indian politician (1905–1982)",
+"name": "Sheikh Abdullah"
+},
 "en:Shiva_Balak_Misra": {
 "about": "Indian geologist and rural education reformer",
 "name": "Shiva Balak Misra"
@@ -995,9 +1215,21 @@
 "about": "Indian actress and beauty pageant titleholder (born 1992)",
 "name": "Srinidhi Shetty"
 },
+"en:Street_Fighter_(2026_film)": {
+"about": "Film by Kitao Sakurai",
+"name": "Street Fighter (2026 film)"
+},
 "en:Supriya_Sule": {
 "about": "Indian politician (born 1969)",
 "name": "Supriya Sule"
+},
+"en:Suraj_Venjaramoodu": {
+"about": "Indian actor, comedian, impressionist, TV presenter (born 1976)",
+"name": "Suraj Venjaramoodu"
+},
+"en:Suriya": {
+"about": "Indian actor and film producer (born 1975)",
+"name": "Suriya"
 },
 "en:Suriya_filmography": {
 "about": "",
@@ -1030,6 +1262,10 @@
 "en:The_Lord_of_the_Rings:_The_Hunt_for_Gollum": {
 "about": "Upcoming fantasy film by Andy Serkis",
 "name": "The Lord of the Rings: The Hunt for Gollum"
+},
+"en:The_Paradise_(film)": {
+"about": "2026 Indian film by Srikanth Odela",
+"name": "The Paradise (film)"
 },
 "en:The_Vvaan:_Force_of_the_Forrest": {
 "about": "2026 Indian film by Deepak Kumar Mishra",
@@ -1067,6 +1303,10 @@
 "about": "Cricket tournament",
 "name": "Under-19 Men's Asia Cup"
 },
+"en:United_States_midterm_election": {
+"about": "General elections in the United States",
+"name": "United States midterm election"
+},
 "en:Uttar_Pradesh_Legislative_Assembly": {
 "about": "Lower house of the Uttar Pradesh Legislature",
 "name": "Uttar Pradesh Legislative Assembly"
@@ -1082,6 +1322,10 @@
 "en:Vali_Chandrasekaran": {
 "about": "American comedy writer and producer, First Gentleman of Los Angeles since 2026",
 "name": "Vali Chandrasekaran"
+},
+"en:Valmiki": {
+"about": "Legendary Indian poet, author of the Ramayana",
+"name": "Valmiki"
 },
 "en:Varanasi_(film)": {
 "about": "Upcoming Indian film by S. S. Rajamouli",
@@ -1102,6 +1346,10 @@
 "en:Virat_Kohli": {
 "about": "Indian cricketer (born 1988)",
 "name": "Virat Kohli"
+},
+"en:VisionQuest": {
+"about": "2026 Marvel Studios television miniseries",
+"name": "VisionQuest"
 },
 "en:Vithabai_Bhau_Mang_Narayangaonkar": {
 "about": "Indian singer and dancer (1935–2002)",

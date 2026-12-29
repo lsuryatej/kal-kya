@@ -1,6 +1,6 @@
 import { QuestionIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { date, deal, lakh, mark, nth, PICKS, sum, verdict, type Data, type Day, type Mark } from './game.ts'
+import { date, deal, lakh, mark, PICKS, sum, verdict, type Data, type Day, type Mark } from './game.ts'
 import { How } from './How.tsx'
 
 type Step = 'cover' | 'pick' | 'list' | 'end'
@@ -20,7 +20,7 @@ function Head({ day, small }: { day: string; small?: boolean }) {
 }
 
 function Scores({ m, of }: { m: Mark; of: number }) {
-  return <dl className="scores">{([['You', m.you], ['Machine', m.machine], ['Lazy guess', m.next]] as const).map(([who, n]) => <div key={who}><dt>{who}</dt><dd>{n}<small> of {of}</small></dd></div>)}</dl>
+  return <dl className="scores">{([['You', m.you], ['Computer', m.machine]] as const).map(([who, n]) => <div key={who}><dt>{who}</dt><dd>{n}<small> of {of}</small></dd></div>)}</dl>
 }
 
 export function App() {
@@ -40,46 +40,49 @@ export function App() {
   const on = () => { if (at + 1 < round.length) { setAt(at + 1); setPicks([]); setStep('pick') } else setStep('end') }
   const pick = (i: number) => setPicks(p => p.includes(i) ? p.filter(x => x !== i) : p.length < PICKS ? [...p, i] : p)
   const share = async () => {
-    const t = sum(marks), text = `Kal Kya? I got ${t.you} of ${marks.length * PICKS} guessing what India looked up. The machine got ${t.machine}.`, url = location.href.split('#')[0]!
+    const t = sum(marks), text = `I found ${t.you} of the ${marks.length * PICKS} Wikipedia pages India was busy reading. A computer found ${t.machine}. Your turn:`, url = location.href.split('#')[0]!
     try { if (navigator.share) await navigator.share({ text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); setCopied('Copied. Paste it anywhere.') } } catch (e) { if ((e as Error).name !== 'AbortError') setCopied('Could not copy it. Try again.') }
   }
 
   function front(): ReactNode {
-    if (broken) return <><h1 tabIndex={-1}>The lists didn't load</h1><p>Check your connection, then try again.</p><button className="big" onClick={get}>Try again</button></>
+    if (broken) return <><h1 tabIndex={-1}>The game didn't load</h1><p>Check your connection, then try again.</p><button className="big" onClick={get}>Try again</button></>
     if (step === 'cover' || !data) return <div className="cover">
       <p className="kal" lang="hi" aria-hidden="true">कल क्या?</p>
-      <h1 tabIndex={-1}>What did India look up?</h1>
-      <p>Every day a few pages shoot into India's ten most-read on Wikipedia. Pick which ones, tear off the page, and see if you beat a machine at it.</p>
-      <div className="row"><button className="big" disabled={!data} onClick={() => tear(start)}>{data ? 'Play five days' : 'Loading the lists'}</button><button className="plain" onClick={() => setHow(true)}>What is this?</button></div>
+      <h1 tabIndex={-1}>Guess what India was reading on Wikipedia</h1>
+      <p>You get a real date and eight Wikipedia pages. Three of them were in India's top 10 most-read that day. Find those three.</p>
+      <p>A computer guesses too. Try to beat it.</p>
+      <div className="row"><button className="big" disabled={!data} onClick={() => tear(start)}>{data ? 'Start playing' : 'Loading the game'}</button><button className="plain" onClick={() => setHow(true)}>How to play</button></div>
     </div>
     if (step === 'end') { const t = sum(marks), s = data.sealed; return <div className="end">
       <h2 tabIndex={-1}>{verdict(t)}</h2><Scores m={t} of={marks.length * PICKS} />
-      {s && <section><h3>The machine has already picked for {date(s.day).week}, {date(s.day).number} {date(s.day).month}</h3>
+      {s && <section><h3>The computer's guess for {date(s.day).week}, {date(s.day).number} {date(s.day).month}</h3>
+        <p>It thinks these three pages will jump into India's top 10:</p>
         <ol className="sealed">{s.machine.map((g, i) => <li key={g.page}><span><Ring n={i} />{name(g.page)}</span></li>)}</ol>
-        <p className="quiet">Saved at {new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(new Date(s['sealed at']))}, before that day's count began.</p></section>}
-      <div className="row"><button className="big" onClick={() => tear(start)}>Play five more</button><button className="plain" onClick={share}>Share my score</button></div>{copied && <p role="status">{copied}</p>}
+        <p className="quiet">It locked this in on {new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(new Date(s['sealed at']))}, before Wikipedia started counting for that day.</p></section>}
+      <div className="row"><button className="big" onClick={() => tear(start)}>Play again</button><button className="plain" onClick={share}>Share my score</button></div>{copied && <p role="status">{copied}</p>}
     </div> }
-    if (step === 'list') { const m = marks.at(-1)!, most = day!.top[0]!.views, mine = new Set(picks.map(i => day!.options[i]!.page)), missed = picks.filter(i => !day!.options[i]!.new); return <div className="list">
-      <Head day={day!.day} small /><h2 tabIndex={-1}>{m.you === PICKS ? 'All three!' : m.you ? `You got ${m.you} of ${PICKS}` : 'None this time'}</h2>
+    if (step === 'list') { const m = marks.at(-1)!, most = day!.top[0]!.views, mine = new Set(picks.map(i => day!.options[i]!.page)), answers = new Set(day!.options.filter(o => o.new).map(o => o.page)), missed = picks.filter(i => !day!.options[i]!.new); return <div className="list">
+      <Head day={day!.day} small /><h2 tabIndex={-1}>{m.you === PICKS ? 'You found all three!' : m.you ? `You found ${m.you} of the ${PICKS}` : 'None right this time'}</h2>
       <Scores m={m} of={PICKS} />
-      <ol className="top">{day!.top.map((t, i) => <li key={t.page} className={t.new ? 'new' : ''}>
+      <div className="caption"><h3>India's top 10 that day</h3><p className="quiet">Times opened</p></div>
+      <ol className="top">{day!.top.map((t, i) => <li key={t.page} className={!answers.has(t.page) ? '' : mine.has(t.page) ? 'got' : 'missed'}>
         <span className="bar" style={{ transform: `scaleX(${Math.max(0.02, t.views / most)})`, animationDelay: `${300 + i * 45}ms` }} aria-hidden="true" />
-        <span className="name"><span className="who">{mine.has(t.page) && <Ring n={i} />}{name(t.page)}</span>{t.new && <em>new</em>}{mine.has(t.page) && <span className="sr"> your pick</span>}</span><span className="views">{lakh(t.views)}</span></li>)}</ol>
-      {missed.length > 0 && <p className="quiet">Not in the ten: {missed.map(i => name(day!.options[i]!.page)).join(', ')}.</p>}
-      <button className="big" onClick={() => tear(on)}>{at + 1 < round.length ? 'Next day' : 'See how you did'}</button>
+        <span className="name"><span className="who">{mine.has(t.page) && <Ring n={i} />}{name(t.page)}</span>{answers.has(t.page) && <em>{mine.has(t.page) ? 'You got it' : 'You missed this'}</em>}</span><span className="views">{lakh(t.views)}</span></li>)}</ol>
+      {missed.length > 0 && <p className="quiet">Your wrong {missed.length > 1 ? 'guesses' : 'guess'}: {missed.map(i => name(day!.options[i]!.page)).join(', ')}.</p>}
+      <button className="big" onClick={() => tear(on)}>{at + 1 < round.length ? 'Next day' : 'See your final score'}</button>
     </div> }
     const left = PICKS - picks.length
     return <div className="pick">
       <Head day={day!.day} />
-      <div className="ask"><h2 tabIndex={-1}>Which three broke into the top ten?</h2><p className="quiet">None were in it two days before. The number is where they stood then.</p>
+      <div className="ask"><h2 tabIndex={-1}>Which three was India reading that day?</h2><p className="quiet">Three of these Wikipedia pages were in India's top 10 most-read. Tap your three.</p>
         <ul>{day!.options.map((o, i) => { const on = picks.includes(i), p = data.pages[o.page]; return <li key={o.page}><button aria-pressed={on} disabled={!on && !left} onClick={() => pick(i)}>
-          <span className="name"><b>{on && <Ring n={i} />}{name(o.page)}</b>{p?.about && <small>{p.about}</small>}</span><span className="was">{o.was ? nth(o.was) : <span title="Not on that list">off list</span>}</span></button></li> })}</ul>
-        <button className="big" disabled={left > 0} onClick={() => tear(show)}>{left ? `Circle ${left} more` : 'Tear off the page'}</button></div>
+          <span className="name"><b>{on && <Ring n={i} />}{name(o.page)}</b>{p?.about && <small>{p.about}</small>}</span></button></li> })}</ul>
+        <button className="big" disabled={left > 0} onClick={() => tear(show)}>{left ? `Pick ${left} more` : 'Show the answers'}</button></div>
     </div>
   }
 
   return <main>
-    <header>{step !== 'cover' ? <button className="home" onClick={() => setStep('cover')}>Kal Kya?</button> : <span />}{step === 'pick' || step === 'list' ? <p>Day {at + 1} of {round.length}</p> : <span />}<button className="link" onClick={() => setHow(true)}><QuestionIcon size={20} weight="bold" />What is this?</button></header>
+    <header>{step !== 'cover' ? <button className="home" onClick={() => setStep('cover')}>Kal Kya?</button> : <span />}{step === 'pick' || step === 'list' ? <p>Day {at + 1} of {round.length}</p> : <span />}<button className="link" onClick={() => setHow(true)}><QuestionIcon size={20} weight="bold" />How to play</button></header>
     <div className="calendar">
       <div className="binding" aria-hidden="true"><i /><i /></div>
       <article className="sheet" ref={sheet} key={`${step}${at}`}>{front()}</article>
